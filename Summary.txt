@@ -1,0 +1,29 @@
+Brainholics QA Assignment - Summary
+Prepared by: Susmitha Rao
+Email: susmitharao97@gmail.com
+Title: Brainholics QA Assignment – Susmitha Rao (UI + API Testing)
+Date: 2025-11-03
+
+Environment:
+- Browser: Chrome (latest)
+- Tools: Chrome DevTools (Network), Postman (recommended)
+- Scope: Only authentication UI was accessible; registration failed, blocking deeper flows.
+
+Test Execution Summary:
+- UI test cases designed: 8 (login-related, validation, navigation)
+- API test cases designed: 5 (auth, oauth, register rate-limit, forgot-password)
+- Bugs logged: 5 (detailed in BugReport PDF)
+- Screenshots attached: 4
+
+Key Observations:
+- Google OAuth returns 400 validation_failed => backend provider not enabled.
+- Registration API returns 429 Too Many Requests => backend rate-limiting or misconfiguration.
+- Register button appears non-functional (frontend handler or JS error).
+- Forgot password navigation is present but cannot complete reset without registered email.
+
+Recommendation:
+- Enable and configure OAuth provider on backend (Supabase/NextAuth).
+- Investigate and relax rate-limit rules for new registrations or whitelist test accounts.
+- Fix frontend Register button handler and show friendly error messages for rate limits.
+- Re-run full functional tests after fixes; then execute enrichment and verification flows.
+
